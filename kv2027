@@ -1,0 +1,1058 @@
+---
+layout: page
+title: "KV2027"
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KASSERVISION 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* General */
+
+#shader-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+:root {
+    --pink: #F88196;
+    --blue: #00316E;
+    --purple: #623A77;
+
+    --white: #ffffff;
+    --light-pink: #ffc1cd;
+	--lighter-pink: #efb1bd;
+
+    --body-font: 'Bricolage Grotesque', sans-serif;
+    --header-font: 'Google Sans', 'Montserrat', sans-serif;
+    --script-font: 'Imperial Script', cursive;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0, 20, 55, 0.32),
+            rgba(40, 10, 65, 0.55)
+        ),
+        url("https://file.garden/aubvQF3k69HDCqoG/Kasservision2027/kv27_bg.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+a {
+    color: inherit;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+
+/* Font */
+
+h1, h2, h3, h4 {
+    font-family: var(--header-font);
+}
+
+h1, h2 {
+    font-weight: 400;
+}
+
+.script-letter::first-letter {
+    font-family: var(--script-font);
+    font-weight: 400;
+    font-size: 3em;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    font-weight: 400;
+    color: var(--pink);
+    text-transform: uppercase;
+}
+
+.serif-subtitle {
+    font-family: 'Times New Roman', serif;
+    color: var(--light-pink);
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 540px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 90px 20px 100px;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    letter-spacing: -4px;
+    line-height: 1.1;
+
+    text-shadow: 0 5px 30px rgba(0,0,0,0.35);
+}
+
+.hero h1::first-letter {
+    font-family: var(--script-font);
+    font-size: 3.5em;
+    font-weight: 400;
+}
+
+.hero-subtitle {
+    font-family: 'Times New Roman', serif;
+    color: var(--light-pink);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 15px;
+}
+
+.hero-subtitle-B {
+    font-family: 'Times New Roman', serif;
+    color: var(--lighter-pink);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    letter-spacing: 4px;
+    text-transform: lowercase;
+    margin-top: 15px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin-top: 25px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+}
+
+
+/* Layout */
+
+main {
+    max-width: 1450px;
+    width: 92%;
+    margin: auto;
+    padding-bottom: 100px;
+}
+
+.section {
+    margin-top: 80px;
+    scroll-margin-top: 100px;
+}
+
+.section-header {
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.section-header p {
+    margin-top: 8px;
+}
+
+
+/* infobox idk */
+
+.info-panel {
+    background: rgba(0, 49, 110, 0.78);
+    border-radius: 2px;
+
+    padding: 30px;
+
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+.info-panel h3 {
+    color: var(--pink);
+    margin-bottom: 12px;
+    font-size: 3.3rem;
+	font-weight: 500;
+}
+
+.info-panel p {
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+}
+
+
+/* results table */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 25px 15px;
+
+    background: rgba(98, 58, 119, 0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 1px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--pink);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+
+/* Filter */
+
+.filter-buttons button {
+    background: rgba(98,58,119,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+
+    color: white;
+    padding: 10px 15px;
+
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 900;
+	font-family: "Times New Roman", Times, serif;
+}
+
+.filter-buttons::first-letter button {
+    font-family: 'Imperial Script', cursive;
+    font-size: 2.8em;
+    font-weight: normal;
+}
+
+.filter-buttons button.active{
+    background: var(--pink);
+    color: var(--blue);
+}
+
+
+/* State */
+
+.state-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(275px, 1fr));
+    gap: 24px;
+    align-items: start;
+	margin: 15px auto 0;
+}
+
+.state-card {
+    background: rgba(0, 42, 95, 0.87);
+
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 1px;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(12px);
+
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+
+
+/* Card */
+
+.state-flag {
+	display: block;
+	width: 165px;
+	height: 110px;
+	object-fit: contain;
+	flex-shrink: 0;
+	text-align: center;
+	margin: 15px auto 0;
+}
+
+.state-name {
+    font-size: 1.7rem;
+    font-weight: 600;
+	text-align: center;
+}
+
+.state-title-group {
+    text-align: center;
+}
+
+.state-subtitle {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.25em;
+    color: #777777;
+    margin: -50px 0 0;
+}
+
+.state-name::first-letter {
+    font-family: 'Imperial Script', cursive;
+    font-size: 2.8em;
+    font-weight: normal;
+}
+
+.card-artist {
+    color: var(--pink);
+    font-weight: 600;
+    margin-top: 1px;
+	text-align: center;
+}
+
+.state-artist,
+.state-song {
+    font-family: "Times New Roman", Times, serif;
+	text-align: center;
+	font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.state-profile {
+    font-family: "Times New Roman", Times, serif;
+	text-align: center;
+	font-size: 1.2rem;
+    font-weight: 100;
+}
+
+
+/* Expand State Card */
+
+.profile-toggle {
+    margin-top: 22px;
+    width: 100%;
+
+    background: var(--pink);
+    color: var(--blue);
+
+    padding: 13px;
+    border: none;
+    border-radius: 1px;
+
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+/* Outer expandable profile */
+
+.state-profile {
+    display: none;
+    margin-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+}
+
+.state-profile.open {
+    display: block;
+    animation: profileAppear 0.3s ease;
+}
+
+
+
+
+/* InOutCubic */
+animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes profileAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+        animation-timing-function: ease-in;
+    }
+
+    60% {
+        opacity: 0.8;
+        transform: translateY(2px);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Individual expandable sections */
+
+.profile-section {
+    margin: 9px 0;
+    overflow: hidden;
+    background: rgba(98,58,119,0.35);
+}
+
+.profile-section summary {
+    list-style: none;
+    cursor: pointer;
+
+    padding: 3px 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: white;
+    font-family: var(--header-font);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.profile-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile-section summary::after {
+    content: "+";
+    color: var(--pink);
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.profile-section[open] summary::after {
+    content: "−";
+}
+
+.profile-description {
+    padding: 0 15px 17px;
+
+    color: rgba(255,255,255,0.85);
+    font-size: 0.88rem;
+    line-height: 1.8;
+
+    white-space: pre-line;
+}
+
+.profile-description a {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+
+/* Results Table Redo */
+
+.results-table-wrapper {
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+
+    background: rgba(0,49,110,0.85);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.results-table th {
+    background: var(--purple);
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.results-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width: 1500px) {
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .state-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .info-panel {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<canvas id="shader-background"></canvas>
+
+
+
+
+<header class="hero" id="home">
+
+
+    <h1>K ASSERVISION 2027</h1>
+
+    <p class="hero-subtitle">
+        EES KRAD, SHA-LATIN
+    </p>
+	
+	<p class="hero-subtitle-B">
+        ̚īɯӄԉⱥꝿ, ɯ−lⱥтīн
+    </p>
+
+</header>
+
+
+
+<main>
+
+<!-- =========================================
+     ABOUT THE CONTEST
+========================================= -->
+
+<section class="section" id="contest">
+
+
+    <div class="info-panel">
+
+        <h3>Welcome to Kasservision 2027!</h3>
+
+        <p>
+            The 5th annual Kasservision will kick off on January 1. Write more here
+        </p>
+
+        <br>
+
+        <h3>Live Performance</h3>
+
+        <p>
+            There are currently no plans for a live performance, but information about a potential live performance will be outlined here.
+        </p>
+
+        <br>
+
+    </div>
+
+</section>
+
+<section class="section" id="participants">
+
+    <div class="section-header">
+
+        <h2 class="script-letter">S TATES</h2>
+
+    </div>
+
+
+    <div class="participant-controls">
+
+        <div class="filter-buttons">
+
+            <button class="active"
+                onclick="setFilter('all', this)">
+                ALL
+            </button>
+
+            <button
+                onclick="setFilter('Public', this)">
+                PUBLIC SELECTIONS
+            </button>
+
+            <button
+                onclick="setFilter('Internal', this)">
+                INTERNAL SELECTIONS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="state-grid" id="state-grid">
+
+        <!-- Generated automatically -->
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     RESULTS
+========================================= -->
+
+<section class="section" id="results">
+
+    <div class="section-header">
+
+        <h2 class="script-letter">R ESULTS</h2>
+
+    </div>
+
+
+    <div class="info-panel">
+
+        <h3>Results Table Example</h3>
+
+        <p>
+            [ FIX THIS ]
+        </p>
+
+        <br>
+
+        <div class="results-table-wrapper">
+
+            <table class="results-table">
+
+                <thead>
+                    <tr>
+                        <th>Place</th>
+                        <th>state</th>
+                        <th>Artist</th>
+                        <th>Points</th>
+                    </tr>
+                
+				</thead>
+                <tbody>
+
+                    <tr>
+                        <td>1s[State]t</td>
+                        <td>[State]</td>
+                        <td>[Artist]</td>
+                        <td>000</td>
+                    </tr>
+
+                    <tr>
+                        <td>2nd</td>
+                        <td>[state]</td>
+                        
+                        <td>000</td>
+                    </tr>
+
+                    <tr>
+                        <td>3rd</td>
+						<td>[Artist]</td>
+                        <td>[state]</td>
+                        <td>[Artist]</td>
+                        <td>000</td>
+                    </tr>
+				
+                </tbody>
+				
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     JAVASCRIPT: PARTICIPANT DATABASE
+========================================= -->
+
+<script>
+
+/*
+================================================
+ADD YOUR COUNTRIES HERE
+================================================
+
+Every state has the following information:
+
+flag
+state
+artist
+song
+number
+semi
+
+The profile object contains all expandable
+information sections.
+
+You can leave descriptions blank if you
+haven't written them yet.
+*/
+
+const countries = [
+
+    {
+        flag: "https://file.garden/aubvQF3k69HDCqoG/Kasservision2027/sagthedgel.png",
+        state: "Sigthedgel",
+		kasere: "ɯīzтᶳэỿ−l",
+        artist: "Artist: TBD",
+        song: "Song: TBD",
+        semi: "Public",
+
+        profile: {
+				
+			"Theme":
+                "EN3RGEE Solo Songs",
+			
+            "Songs":
+                "Song 1\nSong2\nSong3",
+
+            "Results":
+                "Make small results table"
+
+        }
+    },
+	{
+		flag: "https://file.garden/aubvQF3k69HDCqoG/Kasservision2027/porqueyoming.png",
+		state: "Porqueyoming",
+		kasere: "пoρƙэ̃oмīнz",
+		artist: "Artist: TBD",
+		song: "Song: TBD",
+		semi: "Public",
+
+		profile: {
+					
+				"Theme":
+					"EN3RGEE Solo Songs",
+				
+				"Songs":
+					"Song 1\nSong2\nSong3",
+
+				"Results":
+					"Make small results table"
+
+		}
+	},
+	
+	{
+		flag: "https://file.garden/aubvQF3k69HDCqoG/Kasservision2027/hjeza.png",
+		state: "Hjeza Islands",
+		kasere: "ɯīнɯīђa zᶳ̃эϗe",
+		artist: "Artist: TBD (Kasser)",
+		song: "Song: TBD",
+		semi: "Internal",
+
+		profile: {
+					
+				"Theme":
+					"Songs in Kasere",
+				
+				"Songs":
+					"Song 1\nSong2\nSong3",
+
+				"Results":
+					"Make small results table"
+
+		}
+	}
+
+];
+
+
+
+/* =========================================
+   PARTICIPANT FILTERING
+========================================= */
+
+let currentFilter = "all";
+
+
+function setFilter(filter, button) {
+
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter-buttons button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderCountries();
+
+}
+
+
+
+/* =========================================
+   GENERATE state CARDS
+========================================= */
+
+let activeFilter = "all";
+
+function renderCountries() {
+    const grid = document.getElementById("state-grid");
+    grid.innerHTML = "";
+
+    const filtered = countries.filter(entry => {
+        return activeFilter === "all" || entry.semi === activeFilter;
+    });
+
+    filtered.forEach(entry => {
+        const card = document.createElement("div");
+        card.className = "state-card";
+
+        const profileSections = Object.entries(entry.profile || {})
+    .map(([section, content]) => {
+        return `
+            <details class="profile-section">
+                <summary>${section}</summary>
+                <div class="profile-content">
+                    ${content || "Information coming soon."}
+                </div>
+            </details>
+        `;
+    })
+    .join("");
+
+		card.innerHTML = `
+			<div class="state-card-header">
+				<img class="state-flag" src="${entry.flag || ""}" alt="${entry.state} flag">
+				
+				<div class="state-title-group">
+					<p class="state-name">${entry.state}</p>
+					<p class="state-subtitle">${entry.kasere || ""}</p>
+				</div>
+				
+			</div>
+			
+			<p class="state-artist">${entry.artist || "TBA"}</p>
+			<p class="state-song">${entry.song || "Song TBA"}</p>
+
+			<button class="profile-toggle" type="button">
+				[CLICK FOR MORE INFO]
+			</button>
+
+			<div class="state-profile">
+				${profileSections}
+			</div>
+		`;
+		
+        const toggle = card.querySelector(".profile-toggle");
+        const profile = card.querySelector(".state-profile");
+
+        toggle.addEventListener("click", () => {
+            profile.classList.toggle("open");
+
+            const isOpen = profile.classList.contains("open");
+            toggle.textContent = isOpen
+                ? `[CLOSE]`
+                : `[CLICK FOR MORE INFO]`;
+        });
+
+        grid.appendChild(card);
+    });
+
+    const counter = document.getElementById("total-countries");
+    if (counter) {
+        counter.textContent = filtered.length;
+    }
+}
+
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+function toggleMenu() {
+
+    document.getElementById("nav-links")
+        .classList.toggle("show");
+
+}
+
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("nav-links")
+            .classList.remove("show");
+
+    });
+
+});
+
+
+/* =========================================
+   INITIALIZE WEBSITE
+========================================= */
+
+renderCountries();
+
+const canvas = document.getElementById("shader-background");
+const gl = canvas.getContext("webgl");
+
+if (!gl) {
+    console.error("WebGL is not supported.");
+} else {
+    const vertexShaderSource = `
+        attribute vec2 position;
+
+        void main() {
+            gl_Position = vec4(position, 0.0, 1.0);
+        }
+    `;
+
+    const fragmentShaderSource = `
+        
+		
+			precision highp float;
+
+			uniform vec2 resolution;
+			uniform float time;
+
+			void main() {
+				vec2 uv = gl_FragCoord.xy / resolution.xy - 0.5 - time * 0.005;
+
+				vec3 c = cos(vec3(time*.05, time*.035, time*.0195)*3.)*2.+2.;
+
+				for (int i = 0; i < 17; i++) {
+					vec3 p = vec3(uv*float(i),float(i));
+					c += vec3( sin(c.y+sin(p.x)),
+							   cos(c.z+sin(p.z)),
+							   -sin(c.x+sin(p.y)) );
+				}
+
+				vec3 original = c * c * 0.007;
+
+				vec3 pink   = vec3(0.973, 0.506, 0.588);
+				vec3 blue   = vec3(0.000, 0.192, 0.431);
+				vec3 purple = vec3(0.384, 0.227, 0.467);
+
+				float intensity = clamp(dot(original, vec3(0.333)), 0.0, 1.0);
+				
+				vec3 color = mix(blue, purple, smoothstep(0.0, 0.99, intensity));
+				color = mix(color, pink, smoothstep(0.0, 1.0, intensity));
+
+				gl_FragColor = vec4(color, 1.0);
+			}
+
+
+    `;
+
+    function createShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(shader));
+            return null;
+        }
+
+        return shader;
+    }
+
+    const vertexShader = createShader(
+        gl.VERTEX_SHADER, vertexShaderSource
+    );
+
+    const fragmentShader = createShader(
+        gl.FRAGMENT_SHADER, fragmentShaderSource
+    );
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+    }
+
+    gl.useProgram(program);
+
+    const vertices = new Float32Array([
+        -1, -1,  1, -1, -1,  1,
+        -1,  1,  1, -1,  1,  1
+    ]);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+    const position = gl.getAttribLocation(program, "position");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    const resolution = gl.getUniformLocation(program, "resolution");
+    const time = gl.getUniformLocation(program, "time");
+
+    function resize() {
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = window.innerWidth * pixelRatio;
+        canvas.height = window.innerHeight * pixelRatio;
+
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    function render(timestamp) {
+        gl.uniform2f(resolution, canvas.width, canvas.height);
+        gl.uniform1f(time, timestamp / 1000);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+}
+
+</script>
+
+
+
+
+
+</body>
+</html>
+
